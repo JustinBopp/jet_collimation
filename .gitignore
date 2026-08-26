@@ -1,0 +1,40 @@
+# LaTeX build products
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Local editor / OS clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Jupyter scratch files, if generated while editing figures
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Keep manuscript source, references, style files, and curated paper figures.
+!*.tex
+!*.bib
+!*.bst
+!*.cls
+!*.md
+!Figures/
+!Figures/*.png
+
+# Generated manuscript PDFs and local reference PDFs
+*.pdf
