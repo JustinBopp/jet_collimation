@@ -62,7 +62,7 @@ The remainder of the paper is organized as follows. Section~\ref{sec:methods} de
 \section{Simulation Setup}
 \label{sec:methods}
 
-\subsection{Code Framework and Numerical Methods}
+\subsection{Numerical Methods}
 
 We perform a suite of three-dimensional general relativistic magnetohydrodynamic simulations with the GPU-accelerated code H-AMR \citep{Liska2022}. The calculations use an ideal-gas equation of state with $\gamma=4/3$, a Wolf-Rayet-like stellar envelope, and a central Kerr black hole threaded by dynamically important magnetic flux. The stellar background, equation of state, and magnetic prescription are fixed across the suite, while the black-hole spin and the circularization scale of the inflow are varied.
 
@@ -130,53 +130,67 @@ for the equatorial material associated with that model. Equivalently, $r_{\rm ci
 \label{tab:structural_results}
 \end{table*}
 
+
+
 \section{Jet Opening Angle}
 \label{sec:opening}
 
-\subsection{Physics Background and Jet Geometry}
+\subsection{Jet Definition and Measurement}
 
-In magnetized collapsars, the jet opening angle is not set by the black-hole spin alone. Spin controls the engine power, but the observed jet width also depends on how the jet couples to the disk, the cocoon, and the surrounding stellar envelope \citep{Gottlieb2022a,Gottlieb2022b,Bopp2025}. The quantity of interest is therefore the jet half-opening angle as a function of radius and time. The opening-angle analysis adopts a broad magnetized-unbound jet mask,
+The jet-opening angle is the observable consequence of a local force balance. A rapidly rotating black hole can supply a stronger magnetized outflow, but the final angular width is also set by the pressure, inertia, and shape of the disk, corona, cocoon, and stellar envelope that surround the funnel \citep{Gottlieb2022a,Gottlieb2022b,Bopp2025}. For this reason, we measure the jet boundary as a function of both radius and time. A single opening angle near the engine would not capture whether the funnel continues to collimate as it propagates through the surrounding material.
+
+We define jet material as gas that is both magnetically dominated and unbound,
 \begin{equation}
-\mathcal{J}_{\rm broad}(r,\theta,\phi,t)=1
+\mathcal{J}(r,\theta,\phi,t)=1
 \quad {\rm if}\quad
-\sigma \equiv \frac{b^\mu b_\mu}{\rho} > 1
+\sigma \equiv \frac{b^\mu b_\mu}{\rho c^2} > 1
 \end{equation}
 and
 \begin{equation}
 u_{\infty}\equiv -h u_t > 1,
 \end{equation}
-and $\mathcal{J}_{\rm broad}=0$ otherwise. Here $b^\mu$ is the magnetic four-field, $b^\mu b_\mu/2$ is the magnetic pressure in code units, $h$ is the specific enthalpy, and $u_t$ is the covariant time component of the gas four-velocity. This definition selects material that is both magnetically dominated and unbound, and should be interpreted as a broad jet/funnel boundary rather than a uniquely defined jet core. The upper and lower half-opening angles are the outermost polar angles occupied by the selected material in each hemisphere,
+with $\mathcal{J}=0$ otherwise. Here $b^\mu$ is the magnetic four-field, $\rho$ is the rest-mass density, $h$ is the dimensionless specific enthalpy, and $u_t$ is the covariant time component of the gas four-velocity. The first condition selects material whose magnetic energy density exceeds its rest-mass energy density, while the second requires the Bernoulli parameter to be positive so that the material is energetically able to escape. Together these criteria exclude bound disk and cocoon gas while retaining the magnetized funnel that is relevant for collimation.
+
+At each radius, the upper and lower half-opening angles are the outermost polar angles occupied by this jet material,
 \begin{equation}
-\theta_{\rm j}^{+}(r,t)=\max_{\theta\le\pi/2,\phi}\left\{\theta:\mathcal{J}_{\rm broad}(r,\theta,\phi,t)=1\right\},
+\theta_{\rm j}^{+}(r,t)=\max_{\theta\le\pi/2,\phi}
+\left\{\theta:\mathcal{J}(r,\theta,\phi,t)=1\right\},
 \end{equation}
 \begin{equation}
-\theta_{\rm j}^{-}(r,t)=\max_{\theta\ge\pi/2,\phi}\left\{\pi-\theta:\mathcal{J}_{\rm broad}(r,\theta,\phi,t)=1\right\}.
+\theta_{\rm j}^{-}(r,t)=\max_{\theta\ge\pi/2,\phi}
+\left\{\pi-\theta:\mathcal{J}(r,\theta,\phi,t)=1\right\}.
 \end{equation}
-The reported opening angle is the average of the two hemispheric half-opening angles, while the upper--lower difference is used only as an asymmetry diagnostic. These quantities directly measure both the degree of collimation and the degree of north--south imbalance in the polar outflow.
+The quoted opening angle is the hemispheric average, $(\theta_{\rm j}^{+}+\theta_{\rm j}^{-})/2$. The difference between the two hemispheres is retained as an asymmetry diagnostic, because a collapsar jet need not be mirror-symmetric while it is interacting with fallback and cocoon material.
 
+All opening-angle values quoted in the text and tables are measured over $t=1.0$--$1.755\,\mathrm{s}$. This interval begins after a coherent jet has formed in every model and extends to the latest common time available across the suite. It therefore compares the models during the same physical evolutionary stage and avoids letting the earliest jet-launching transients dominate the reported medians. The primary radii are $50$, $100$, and $1000\,r_g$; $300\,r_g$ is used in figures to show how the same funnel continues to collimate between the engine scale and larger radii.
 
-The analysis below focuses on this geometric jet boundary rather than on jet luminosity or efficiency. Those power diagnostics are useful for engine studies, but they are not required for the opening-angle and tilt arguments made here.
+\subsection{Collimation Results}
 
-\subsection{Model-Specific Jet Definition and Comparison Strategy}
+Figure~\ref{fig:opening_fixed} shows why the opening angle cannot be interpreted as a monotonic function of the imposed circularization scale. At $100\,r_g$, the two low-spin models with $r_{\rm circ}=25$ and $150\,r_g$ have nearly identical median opening angles, $34.0^\circ$ and $34.0^\circ$, while the $r_{\rm circ}=900\,r_g$ model is slightly narrower at $33.5^\circ$ (Table~\ref{tab:structural_results}). The same lack of monotonic ordering appears in the high-spin sequence: $a5r25$ is the widest model at $100\,r_g$ with $41.3^\circ$, but increasing the circularization scale to $150\,r_g$ narrows the jet to $34.9^\circ$, and increasing it again to $900\,r_g$ gives an intermediate value of $36.8^\circ$. If $r_{\rm circ}$ alone set the funnel width, each spin sequence would broaden or narrow steadily across the three circularization scales; the measured ordering does not do that.
 
-The broad magnetized-unbound definition is applied to all models when constructing the opening-angle tables, morphology overlays, and summary figures. We evaluate $\theta_{\rm j}(r,t)$ at fixed radii, construct late-time radial profiles, and compare both the upper and lower hemispheres. The principal reported values in this paper are late-time summaries at $50$, $100$, and $1000\,r_g$, while $300\,r_g$ provides an additional check on the radial evolution of the funnel. We compare the models across the full model suite and within fixed-spin or fixed-$r_{\rm circ}$ subsets.
+The radius dependence provides the stronger pattern. Between $100$ and $1000\,r_g$, every model becomes substantially more collimated. For example, $a25r25$ narrows from $34.0^\circ$ to $16.6^\circ$, and $a5r25$ narrows from $41.3^\circ$ to $23.0^\circ$. Figure~\ref{fig:opening_multiwindow} shows this continued narrowing as a radial profile rather than as two isolated radii. The important point is that the models do not all narrow by the same amount: by $1000\,r_g$, the low-spin models occupy $16.6^\circ$--$20.2^\circ$, whereas the high-spin models occupy $20.2^\circ$--$23.0^\circ$. Thus spin leaves its clearest imprint after the jet has propagated outward through the confining medium. The data therefore favor a picture in which spin modifies the engine and funnel pressure, while the surrounding disk--corona--cocoon system determines how efficiently that outflow is collimated with radius.
 
-\subsection{Results and Interpretation}
-
-The clearest jet result is that collimation is not controlled by circularization scale alone. Figure~\ref{fig:opening_fixed} shows that, at $100\,r_g$, the established-jet medians span $\tilde{\theta}_{\rm j}=33.5^\circ$--$41.3^\circ$. Table~\ref{tab:structural_results} shows that, at $1000\,r_g$, the low-spin models are generally more collimated, with $\tilde{\theta}_{\rm j}=16.6^\circ$--$20.2^\circ$, compared with $20.2^\circ$--$23.0^\circ$ for the high-spin models.
-
-The spin dependence is therefore important, but it is radius dependent. In the longer established-jet interval, increasing the spin generally broadens the jet by $1000\,r_g$, while the ordering at smaller radii still depends on the disk, corona, and funnel-wall structure. The opening-angle ordering therefore cannot be explained by the imposed circularization scale alone. Instead, the simulations point to the disk--corona--cocoon geometry as the main regulator of the funnel confinement, with spin modifying the interaction between the engine and that confinement.
+Table~\ref{tab:structural_results} explains why the absence of a one-to-one $r_{\rm circ}$ trend is physically plausible. The imposed circularization scales span a factor of 36, from $25$ to $900\,r_g$, but the median measured disk radii span only $77.2$--$111.6\,r_g$. The largest disk-radius excursions are also not ordered simply by $r_{\rm circ}$: $a25r900$ reaches an 84th-percentile disk radius of $487.1\,r_g$, but $a5r900$ remains much more compact, with $r_{\rm disk,84}=93.7\,r_g$. The jet should therefore not be expected to remember only the input angular-momentum scale. It responds to the disk and atmosphere that actually form after angular-momentum transport, magnetic stresses, turbulence, and fallback reshape the flow.
 
 \begin{figure*}
     \centering
     \includegraphics[width=\paperfigwidth]{fig_opening_fixed_radius_summary.png}
-    \caption{Jet opening-angle summaries over $t=1.0$--$1.755\,\mathrm{s}$ at $100\,r_g$ and $300\,r_g$. The markers and colors follow the shared model styling used throughout the paper. The comparison shows that the opening angle is not ordered by circularization scale alone and that the spin dependence becomes more apparent once the established jet is averaged over this longer interval.}
+    \caption{Jet opening-angle summaries over $t=1.0$--$1.755\,\mathrm{s}$ at $100\,r_g$ and $300\,r_g$. The medians show that the jet width is not monotonic in the imposed circularization scale. The comparison also shows that the spin dependence is clearest after the jet has propagated away from the innermost disk.}
     \label{fig:opening_fixed}
 \end{figure*}
 
-\subsection{Morphology and Qualitative Evolution}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{fig_opening_multiwindow_profiles.png}
+    \caption{Radial jet-opening-angle profiles over $t=1.0$--$1.755\,\mathrm{s}$, measured from the full three-dimensional $\sigma>1$ and $u_\infty>1$ jet definition. The profiles show continued collimation with radius and demonstrate that the model ordering changes as the funnel interacts with the disk, corona, and cocoon.}
+    \label{fig:opening_multiwindow}
+\end{figure}
 
-Figure~\ref{fig:morphology_sequence} supports that interpretation. All models produce a magnetized polar outflow, but the funnel structure differs visibly across the suite. The intermediate-$r_{\rm circ}$ runs tend to maintain the cleanest coherent funnel, while the largest-$r_{\rm circ}$ runs show a broader, more diffuse polar region and a more extended surrounding atmosphere. This time is chosen because its opening angles are close to the established-window medians at the diagnostic radii. The white curves show the three-dimensional opening-angle envelope projected onto a representative azimuthal slice; they are therefore not expected to coincide exactly with every local color transition in the slice when the jet is azimuthally asymmetric. These images show that the measured differences in collimation correspond to real differences in the polar morphology, while the quantitative conclusions come from the late-time opening-angle summaries.
+\subsection{Morphological Context}
+
+Figure~\ref{fig:morphology_sequence} places the opening-angle measurements in their two-dimensional morphological context. The panels show $\sigma$ slices at $t\simeq1.29\,\mathrm{s}$, a time when the instantaneous opening angles are representative of the established-jet medians. The intermediate-circularization models show comparatively coherent magnetized funnels, while the largest-circularization models show broader magnetized regions and a more extended atmosphere around the funnel. This visual behavior is consistent with the quantitative result above: the imposed circularization scale changes the surrounding disk/corona/cocoon structure, but it does not map directly onto a single jet width.
+
+The white curves are the three-dimensional jet envelope projected onto the displayed slice. They are not local contours in the slice itself. Apparent offsets between the curves and the color map therefore carry physical information: they indicate that the jet boundary varies with azimuth, so a single meridional plane can cut through a narrower or broader part of the three-dimensional funnel. We use the full three-dimensional mask for the quantitative opening angles because it captures this asymmetry more reliably than any one slice.
 
 \begin{figure*}
     \centering
@@ -211,110 +225,96 @@ Figure~\ref{fig:morphology_sequence} supports that interpretation. All models pr
         \includegraphics[width=\linewidth]{fig_morph_a5r900_sigma_overlay_r300_D0965.png}
         {\scriptsize \texttt{a5r900}}
     \end{minipage}
-    \caption{Representative $\sigma$-morphology overlays at $t\simeq1.29\,\mathrm{s}$ and a common plotting scale ($r_{\max}=300\,r_g$) for all models. The white curves mark the projected three-dimensional jet envelope, measured from the full $\sigma>1$ and $u_\infty>1$ mask, while the dashed orange line marks the projected disk-tilt plane. Because each panel shows one azimuthal slice, local departures between the color map and the projected envelope indicate azimuthal asymmetry in the jet/funnel structure. At this stage the jet is established in every model, and the panels show the range of funnel widths sampled by the opening-angle measurements.}
+    \caption{Representative $\sigma$ morphology at $t\simeq1.29\,\mathrm{s}$ and a common plotting scale ($r_{\max}=300\,r_g$). The white curves mark the projected three-dimensional jet envelope from the full $\sigma>1$ and $u_\infty>1$ mask, and the dashed orange line marks the projected disk-tilt plane. Differences between the projected envelope and the local color structure reflect azimuthal asymmetry in the jet/funnel.}
     \label{fig:morphology_sequence}
 \end{figure*}
-
-\subsection{Quantitative Jet Opening-Angle Comparisons}
-
-The radial comparison in Figure~\ref{fig:opening_multiwindow} reinforces that the jet width changes with both radius and model structure. In the established-jet interval, the low-spin models become the most collimated by $1000\,r_g$, while the ordering at $50$--$300\,r_g$ remains sensitive to the disk/corona structure. All paper values use the broad $\sigma>1$ and $u_\infty>1$ definition; the morphology overlays show the same three-dimensional opening-angle envelope used in the quantitative summaries, projected onto representative two-dimensional slices.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{fig_opening_multiwindow_profiles.png}
-    \caption{Jet opening-angle profiles over the shared interval $t=1.0$--$1.755\,\mathrm{s}$. This window is used because the jet is already established in every simulation while the interval remains long enough to suppress sensitivity to individual outliers.}
-    \label{fig:opening_multiwindow}
-\end{figure}
 
 \section{Disk Tilt and Its Origin}
 \label{sec:tilt}
 
-\subsection{Physics Background and Tilt Calculations}
+\subsection{Disk, Corona, and Tilt Definitions}
 
-Tilted accretion flows around spinning black holes can align, precess, warp, or break depending on their thickness, magnetic stresses, and angular-momentum supply \citep{Bardeen_Petterson1975,Fragile_Anninos2005,Fragile2007,Liska2023}. In collapsars, the disk is also embedded in an anisotropic, time-dependent stellar inflow, so environmental forcing can matter in addition to relativistic frame dragging. One of the main lessons of \citet{Gottlieb2022b} is that the disk--jet system in 3D collapsars can spontaneously develop misalignment and wobble relative to the black-hole spin axis. In the present suite, the question is whether that tilt is primarily a property of the inner disk itself or whether it is driven by asymmetric forcing from the surrounding inflow and cocoon. We define the shell-wise disk orientation from the angular-momentum density of the fluid stress-energy tensor,
+Tilted accretion flows around spinning black holes can align, precess, warp, or break depending on their thickness, magnetic stresses, and angular-momentum supply \citep{Bardeen_Petterson1975,Fragile_Anninos2005,Fragile2007,Liska2023}. In a collapsar, the disk is additionally struck by anisotropic fallback and surrounded by a pressurized cocoon, so the disk orientation can be influenced by environmental torques as well as by frame dragging. The tilt analysis therefore asks two related questions: how large a disk and corona form, and which external imbalances most plausibly precede disk reorientation.
+
+We define the disk orientation from the angular momentum of bound, rotationally supported material,
 \begin{equation}
 J^i_{\rm disk}(r,t)=\epsilon^{ijk}
 \int_{V_{\rm disk}(r,t)} x_j T^t_{\ k}\sqrt{-g}\,d^3x ,
 \end{equation}
-where $x_j$ is the spatial position in the post-processing Cartesian frame, $T^t_{\ k}$ is the spatial momentum density, and the integral is restricted to the disk mask. Only the direction of $\mathbf{J}_{\rm disk}$ is used. We then define the disk tilt by
+where $x_j$ is the spatial position, $T^t_{\ k}$ is the spatial momentum density, and the integral is restricted to the disk region. The tilt at radius $r$ is
 \begin{equation}
 \theta_{\rm disk}(r,t)=\cos^{-1}\!\left[\hat{\mathbf{J}}_{\rm disk}(r,t)\cdot \hat{\mathbf{z}}\right],
 \end{equation}
-where $\hat{\mathbf{J}}_{\rm disk}=\mathbf{J}_{\rm disk}/|\mathbf{J}_{\rm disk}|$ and $\hat{\mathbf{z}}$ is the black-hole spin axis. The corresponding azimuthal angle of $\hat{\mathbf{J}}_{\rm disk}$ defines the precession angle. For the lag analysis, we use the disk tilt averaged over the diagnostic radii used throughout the time-dependent analysis.
+where $\hat{\mathbf{z}}$ is the black-hole spin axis. For the time-dependent driver comparison, we use the disk tilt averaged over the diagnostic radii so that the measured response represents the coherent disk orientation rather than a fluctuation at one radius.
 
-To test candidate drivers of the tilt, we compare $\langle \theta_{\rm disk}\rangle (t)$ against diagnostics of the surrounding flow and magnetic state. Unless otherwise stated, all candidate-driver asymmetries in this section are north--south, or upper--lower, asymmetries across the black-hole equatorial plane; they are not left--right azimuthal asymmetries. The driver comparison uses the $100$--$300\,r_g$ shell because it samples the outer disk, funnel-wall, and cocoon region where environmental forcing can act before the inner disk responds, while avoiding the most rapidly fluctuating near-horizon flow. For any hemispheric quantity $X$, the normalized asymmetry is
+Disk material is selected by four physical requirements: it is bound, lies near the instantaneous disk midplane, is rotationally supported, and has azimuthal motion that dominates over meridional motion. The bound condition is
 \begin{equation}
-\mathcal{A}_{X}(t)=\frac{X_{\rm N}(t)-X_{\rm S}(t)}
-{|X_{\rm N}(t)|+|X_{\rm S}(t)|}.
+u_{\infty}<1,
 \end{equation}
-The inflow measures are computed from bound or midplane inflowing material in radial shells, the ram-pressure diagnostic uses the hydrodynamic radial momentum-flux scale $\rho (u^r)^2$, and the cocoon quantities are measured in bound off-midplane material surrounding the disk/funnel wall. We also test magnetic-flux eruptions as a separate non-hemispheric candidate using the positive dropout rate of the horizon magnetic flux, $\max[-d\Phi_{\rm BH}/dt,0]$, and the absolute flux-change rate, $|d\Phi_{\rm BH}/dt|$. For any candidate driver $D_X(t)$ we evaluate the lagged Pearson coefficient
-\begin{equation}
-r_X(\tau)=\mathrm{corr}\!\left[D_X(t+\tau),\langle \theta_{\rm disk}\rangle (t)\right].
-\end{equation}
-Negative $\tau$ therefore means that the driver varies before the disk tilt responds, while positive $\tau$ means that the correlation peaks only after the tilt is already present. The reported lag time is the physical time offset $\tau$ that maximizes $|r_X|$ after shifting the driver by integer samples and converting the shift to seconds with the simulation time stamps.
-
-The driver families shown in the Pearson plot are defined as follows:
-\begin{itemize}
-    \item \textbf{Midplane inflow:} bound inflowing material in the tilted disk/midplane region.
-    \item \textbf{Midplane ram pressure:} the same inflowing midplane region, weighted by the hydrodynamic radial momentum-flux scale $\rho (u^r)^2$.
-    \item \textbf{Cocoon pressure:} pressure in bound off-midplane material surrounding the disk and polar funnel.
-    \item \textbf{Funnel-wall pressure:} pressure in the interface region adjacent to the disk/funnel wall, where fallback and cocoon material can push back onto the accretion flow.
-    \item \textbf{Cocoon density:} density of the broad bound cocoon material outside the dense disk.
-    \item \textbf{Funnel-wall density:} density in the disk/funnel-wall interface.
-    \item \textbf{BH flux eruption:} non-hemispheric magnetic-flux variability, measured from the dropout and absolute change rates of $\Phi_{\rm BH}$.
-    \item \textbf{North--south BH flux:} magnetic flux threading the two hemispheres of the black-hole horizon.
-    \item \textbf{Jet-axis offset:} jet-axis/opening-angle diagnostic at $100\,r_g$.
-\end{itemize}
-These are operational diagnostics rather than mutually exclusive physical mechanisms; the goal is to identify which environmental imbalance or magnetic-flux activity most often precedes disk reorientation.
-
-\subsection{Disk and Corona Definitions in the Simulations}
-
-The disk-size measurement is based on time-sampled structural diagnostics rather than on total bound mass. We identify disk material as bound gas in the tilted midplane that is both dense and rotationally supported. More specifically, the disk mask requires
-\begin{equation}
-u_{\infty} < 1,
-\end{equation}
+the midplane condition is
 \begin{equation}
 \left|\theta-\theta_{\rm mid}(t)\right| \le 20^{\circ},
 \end{equation}
+and the rotational-support condition is
 \begin{equation}
 \frac{\Omega}{\Omega_{\rm K}} \ge 0.5,
 \end{equation}
-where $\Omega=|u^\phi/u^t|$ and
+with $\Omega=|u^\phi/u^t|$ and
 \begin{equation}
-\Omega_{\rm K}=\frac{c^3}{G M_{\rm BH}}\left[\left(\frac{r}{r_g}\right)^{3/2}+a\right]^{-1}.
+\Omega_{\rm K}=\frac{c^3}{G M_{\rm BH}}
+\left[\left(\frac{r}{r_g}\right)^{3/2}+a\right]^{-1} .
 \end{equation}
-The mask also requires rotational motion to dominate over meridional motion,
+We also require
 \begin{equation}
 \frac{|u_{\hat{\phi}}|}{\sqrt{u_{\hat{R}}^2+u_{\hat{Z}}^2}} \ge 2,
 \end{equation}
-where hatted quantities are cylindrical components in the post-processing frame. An additional density cut is chosen from the inner tilted midplane so that the identified structure remains the dense rotationally supported flow rather than the diffuse envelope. The quoted disk outer radius is the largest radius at which the support-weighted disk fraction remains above the adopted threshold. The corona is defined separately as bound off-midplane material satisfying
+so that transient radial streams are not misidentified as the disk. The disk radius is the outer edge of this bound, dense, rotationally supported structure. The corona is defined as bound material above and below the disk,
 \begin{equation}
-20^{\circ} < \left|\theta-\theta_{\rm mid}(t)\right| \le 45^{\circ}
+20^{\circ} < \left|\theta-\theta_{\rm mid}(t)\right| \le 45^{\circ},
 \end{equation}
-and
+with magnetic pressure at least a fixed fraction of the gas pressure,
 \begin{equation}
 \frac{p_{\rm b}}{p_{\rm gas}} \ge 0.3,
 \end{equation}
-where $p_{\rm b}=b^\mu b_\mu/2$ is the magnetic pressure. This isolates the bound pressure-supported atmosphere surrounding the disk. We measure the disk and corona thickness with a geometric diagnostic in the tilted frame. If $\theta'$ is the polar angle after rotating into the instantaneous disk frame, then the local vertical-to-radial displacement is approximated by
+where $p_{\rm b}=b^\mu b_\mu/2$ in geometrized units. This identifies the bound, pressure-supported atmosphere around the disk and funnel wall.
+
+The vertical thickness is measured geometrically in the tilted disk frame. If $\theta'$ is the polar angle measured relative to the instantaneous disk angular-momentum axis, then
 \begin{equation}
-\frac{H}{R} \equiv \left|\tan\left(\theta'-\frac{\pi}{2}\right)\right|.
+\frac{H}{R}=\left|\tan\left(\theta'-\frac{\pi}{2}\right)\right| .
 \end{equation}
-The table reports the density-weighted shell average of this geometric thickness at $100\,r_g$ for both the disk and corona masks. The corresponding disk-opening angle is $\theta_{H/R}=\tan^{-1}(H/R)$.
+The reported $H/R$ is the density-weighted shell average for the selected material, and the corresponding disk-opening angle is $\theta_{H/R}=\tan^{-1}(H/R)$.
 
-\subsection{Results and Interpretation}
+\subsection{Disk and Corona Structure}
 
-Figure~\ref{fig:disk_tilt_multiwindow} shows that the high-spin models tilt much more strongly than the low-spin models, while the corona remains more tilted than the dense disk in every case. The strongest late-time disk tilt usually occurs at $50$--$100\,r_g$, indicating that the relevant reorientation is a property of the inner accretion flow rather than of the outer bound reservoir. Figure~\ref{fig:disk_corona_size} and Table~\ref{tab:structural_results} show that the time-sampled structural measurements give typical disk radii of $\sim77$--$112\,r_g$ when measured by the median outer edge, with the widest spread in \texttt{a25r900}. The dense disk itself stays relatively thin, with $\langle H/R\rangle_{\rm disk,100}\simeq0.168$--$0.175$, corresponding to $\theta_{H/R,100}\simeq9.5^\circ$--$9.9^\circ$, while the corona is geometrically extended with $\langle H/R\rangle_{\rm cor,100}\simeq0.615$--$0.623$.
+Figure~\ref{fig:disk_corona_size} and Table~\ref{tab:structural_results} show that the measured disk radius is much less sensitive to $r_{\rm circ}$ than the input angular-momentum scale might suggest. The median disk outer radii cluster between $77.2$ and $111.6\,r_g$, even though the imposed circularization scales range from $25$ to $900\,r_g$. This means that the supplied angular momentum is not preserved as a simple circular orbit at $r_{\rm circ}$; instead, the disk radius is set after fallback, magnetic stresses, turbulence, and pressure support redistribute angular momentum. The strongest exception is $a25r900$, whose mean and upper-percentile disk radius are larger than the rest of the suite. That behavior indicates intermittent large-radius rotationally supported material, not a steady disk whose size is simply $900\,r_g$.
 
-The lag-aware driver analysis in Figure~\ref{fig:disk_tilt_lagged} does not point to a single universal trigger. Because the low-spin simulations tilt only weakly, the causal interpretation is focused on the high-spin models. When only correlations in which the driver leads the disk response are interpreted as candidate causes, the strongest recurring signals in the high-spin runs come from cocoon/funnel-wall density asymmetries and midplane inflow in the $100$--$300\,r_g$ shell. Table~\ref{tab:results} lists the strongest leading driver for each high-spin model.
+The corona is far more extended than the dense disk. Table~\ref{tab:structural_results} gives median corona radii of $331.7$--$387.9\,r_g$, several times larger than the median disk radii. This extended bound atmosphere is important for the collimation argument because the jet does not propagate against the dense disk alone. It is confined by a broader disk--corona--cocoon environment whose radial extent is closer to the scale where the opening-angle ordering changes. The thickness measurements reinforce the same picture: the dense disk is comparatively thin, with $\langle H/R\rangle_{\rm disk,100}=0.168$--$0.175$ and $\theta_{H/R,100}=9.5^\circ$--$9.9^\circ$, while the corona has $\langle H/R\rangle_{\rm cor,100}=0.615$--$0.623$. Thus the simulations produce a narrow dense accretion layer embedded inside a much fluffier, magnetized, bound atmosphere. That atmosphere is the more natural structure to connect to jet confinement.
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\columnwidth]{fig_snapshot_disk_corona_summary.png}
-    \caption{Time-sampled disk and corona radial extents. Points show the median outer radius for each model, and error bars show the central 68\% interval. The disk radius is the outer edge of the bound, rotationally supported dense disk mask, while the corona radius is the outer edge of the bound pressure-supported off-midplane mask. This robust summary reduces the visual weight of rare large-radius excursions.}
+    \caption{Disk and corona radial extents measured from time-dependent structural samples. Points show the median outer radius for each model, and error bars show the central 68\% interval. The disk radius is the outer edge of the bound, rotationally supported dense disk, while the corona radius is the outer edge of the bound pressure-supported off-midplane atmosphere.}
     \label{fig:disk_corona_size}
 \end{figure}
 
+\subsection{Tilt Growth and Candidate Drivers}
 
+Figure~\ref{fig:disk_tilt_multiwindow} shows a clear spin separation in disk tilt. The low-spin models remain nearly aligned, with median radially averaged disk tilts of $0.4^\circ$--$1.4^\circ$ over $t=1.340$--$1.755\,\mathrm{s}$. The high-spin models tilt more strongly: $a5r25$ reaches a median of $12.9^\circ$, $a5r150$ reaches $2.9^\circ$, and $a5r900$ reaches $7.2^\circ$. This pattern is why the causal interpretation focuses on the high-spin models. In the low-spin cases the disk response is small enough that a strong correlation can reflect ordinary variability rather than a physically important reorientation.
+
+The candidate-driver analysis tests whether environmental imbalances appear before the disk tilts. Unless otherwise stated, all environmental driver quantities are north--south asymmetries across the black-hole equatorial plane, measured in the $100$--$300\,r_g$ shell. This shell is chosen because it includes the outer disk, funnel wall, and cocoon region that can torque or pressure-load the accretion flow before the inner disk responds, while avoiding the most rapidly fluctuating near-horizon gas. For any hemispheric quantity $X$, the normalized asymmetry is
+\begin{equation}
+\mathcal{A}_{X}(t)=\frac{X_{\rm N}(t)-X_{\rm S}(t)}
+{|X_{\rm N}(t)|+|X_{\rm S}(t)|} .
+\end{equation}
+The tested environmental quantities are midplane inflow, midplane ram pressure $\rho (u^r)^2$, cocoon pressure, funnel-wall pressure, cocoon density, and funnel-wall density. We also test two magnetic diagnostics: north--south horizon-flux imbalance and magnetic-flux eruptions, where eruptions are represented by rapid decreases or rapid changes in the horizon magnetic flux $\Phi_{\rm BH}$. These diagnostics are not mutually exclusive mechanisms. They are designed to distinguish whether the tilt is most closely preceded by asymmetric fallback, asymmetric cocoon/funnel-wall forcing, or magnetic-flux variability near the black hole.
+
+For each candidate driver $D_X(t)$ we evaluate the lagged Pearson coefficient
+\begin{equation}
+r_X(\tau)=\mathrm{corr}\!\left[D_X(t+\tau),\langle \theta_{\rm disk}\rangle(t)\right].
+\end{equation}
+Negative $\tau$ means the candidate varies before the disk tilt response and is therefore allowed as a possible cause; zero or positive $\tau$ means the candidate is simultaneous with, or follows, the tilt and is not used as causal evidence. Figure~\ref{fig:disk_tilt_lagged} reports only the leading cases. This choice matters physically: a strong correlation after the tilt may be a response to disk reorientation rather than its origin.
+
+Figure~\ref{fig:disk_tilt_lagged} and Table~\ref{tab:results} show that no single driver explains every model, but the strongest leading correlations in the high-spin runs come from large-scale environmental asymmetries. In $a5r25$, cocoon density leads the disk tilt by $0.161\,\mathrm{s}$ with $r=0.68$. In $a5r150$, funnel-wall density leads by $0.154\,\mathrm{s}$ with $r=-0.68$. In $a5r900$, cocoon density again leads by $0.161\,\mathrm{s}$ with $r=0.89$. The signs differ because the northern and southern hemispheres can be defined with opposite excesses, but the repeated appearance of density and funnel-wall/cocoon quantities is the important physical result. The leading signals point to asymmetric mass loading and pressure support in the environment around the disk, rather than to a purely internal disk oscillation. Magnetic-flux variability is retained as a tested possibility, but it is not the leading driver for the high-spin tilt cases summarized here.
 
 \begin{table}[!htbp]
     \setlength{\tabcolsep}{3pt}
@@ -323,28 +323,28 @@ The lag-aware driver analysis in Figure~\ref{fig:disk_tilt_lagged} does not poin
     \renewcommand{\arraystretch}{1.05}
     \begin{tabular}{|c|c|c|c|c|}
     \hline
-    \textbf{Model} & \textbf{Tilt $r$} & \textbf{Driver} & \textbf{Lag [s]} & \textbf{$r$} \\
+    \textbf{Model} & \textbf{Tilt $r$} & \textbf{Driver} & \textbf{Lead [s]} & \textbf{$r$} \\
     \hline
-    \texttt{a5r25}   & 50  & Cocoon density        & $-0.161$ &  0.68 \\
-    \texttt{a5r150}  & 100 & Funnel-wall density   & $-0.154$ & $-0.68$ \\
-    \texttt{a5r900}  & 50  & Cocoon density        & $-0.161$ &  0.89 \\
+    \texttt{a5r25}   & 50  & Cocoon density        & 0.161 &  0.68 \\
+    \texttt{a5r150}  & 100 & Funnel-wall density   & 0.154 & $-0.68$ \\
+    \texttt{a5r900}  & 50  & Cocoon density        & 0.161 &  0.89 \\
     \hline
     \end{tabular}
-    \caption{Condensed tilt results for the high-spin models, where the disk tilt is large enough for a causal interpretation to be meaningful. The tilt radius is in $r_g$, and negative lags indicate that the candidate driver leads the tilt. The listed environmental drivers are north--south asymmetries measured in the $100$--$300\,r_g$ shell, chosen to probe the outer disk/funnel-wall/cocoon region that can torque the inner disk before it responds. Magnetic-flux-eruption timing is tested separately in the lag analysis, but it is not included as a table column because it is not the leading candidate in these models.}
+    \caption{Condensed tilt-driver results for the high-spin models, where the disk tilt is large enough for a causal interpretation to be meaningful. The tilt radius is in $r_g$. The environmental drivers are north--south asymmetries measured in the $100$--$300\,r_g$ shell, chosen to probe the outer disk, funnel wall, and cocoon before the inner disk responds. The lead time is positive here by convention and gives how long before the tilt the strongest driver variation occurs.}
     \label{tab:results}
 \end{table}
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\columnwidth]{fig_disk_tilt_multiwindow_summary.png}
-    \caption{Disk-tilt summaries over $t=1.340$--$1.755\,\mathrm{s}$ for all models. Bars show the median radially averaged disk tilt, and error bars show the central 68\% interval. The full suite is shown for context, while the lagged-driver interpretation focuses on the high-spin models because they develop the largest tilts.}
+    \caption{Disk-tilt summaries over $t=1.340$--$1.755\,\mathrm{s}$ for all models. Bars show the median radially averaged disk tilt, and error bars show the central 68\% interval. The full suite shows the spin separation, while the driver interpretation focuses on the high-spin models because they develop the largest tilts.}
     \label{fig:disk_tilt_multiwindow}
 \end{figure}
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\columnwidth]{fig_disk_tilt_lagged_pearson_family_heatmap.png}
-    \caption{Leading-only lagged-Pearson summary for the high-spin tilt-driver candidates. Each filled cell reports the signed correlation coefficient and the negative lag at which $|r|$ is maximized. Blank cells indicate cases where the strongest correlation occurs at zero or positive lag and is therefore not interpreted as a possible cause of the tilt. Environmental entries are north--south asymmetries in the $100$--$300\,r_g$ shell; the BH flux-eruption row is a non-hemispheric magnetic-flux-variability diagnostic.}
+    \caption{Leading-only lagged-Pearson summary for the tilt-driver candidates. Each filled cell reports the signed correlation coefficient and the lead time at which $|r|$ is maximized. Blank cells indicate cases where the strongest correlation is simultaneous with, or follows, the disk tilt and is therefore not interpreted as a possible cause. Environmental entries are north--south asymmetries in the $100$--$300\,r_g$ shell; the magnetic-flux-eruption row is a non-hemispheric horizon-flux-variability diagnostic.}
     \label{fig:disk_tilt_lagged}
 \end{figure}
 

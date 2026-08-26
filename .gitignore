@@ -12,6 +12,7 @@
 *.toc
 *.lof
 *.lot
+LitReview.md
 
 # Local editor / OS clutter
 .DS_Store
